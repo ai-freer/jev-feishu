@@ -5,7 +5,7 @@
 
 **下载：[GitHub Releases](https://github.com/ai-freer/jev-feishu/releases)** · [更新记录](CHANGELOG.md) · [Mac 安装说明](packaging/INSTALL.zh-CN.md)
 
-`0.3.0` 提供 Apple Silicon 的 DMG 安装包，内置 Python；终端构建工具仅开发者需要。飞书 CLI、用户授权和回复模型仍需自行配置。预发布包为临时签名，尚未通过 Apple 公证，Intel Mac 暂不支持。
+`0.3.1` 提供适用于 Apple Silicon 的 DMG 预发布包，使用 Developer ID 签名并附带 Apple 公证票据。包内置 Python。飞书 CLI、用户授权和回复模型仍需自行配置。
 
 主窗口可选择「跟随最新消息」或实验性的「跟随可见消息」。可见模式直接读取屏幕最后一个对方可见气泡的正文，不判断它是否为整个会话的最新消息，不依赖消息搜索。上下文最多取上方八条可见文字；底部半截气泡也保留为目标，辅助功能可能提供该气泡的完整正文。支持带引用标题和表情回应的普通文字；末尾是本人消息时向上寻找最近对方消息；最近对方消息无法读取正文时停读。可见内容变化会使旧结果失效，单纯位置变化不会反复打断生成。模式选择仅在本次运行有效，可随时切回最新模式。
 
@@ -83,7 +83,7 @@ open "/Applications/Jev 飞书助手.app"
 
 ## 开发验证
 
-发布包由 `bash packaging/release_macos.sh` 生成到 `dist/releases.noindex/`，使用临时签名避免包含开发者个人证书，同时生成 SHA-256。应用版本取自 `src/jev_feishu/__init__.py`，需与 `pyproject.toml` 一致；通过 Git 标签、GitHub Release 和 CHANGELOG 跟踪版本。
+发布前设置 `JEV_FEISHU_SIGN_IDENTITY` 为本机 Developer ID Application 签名身份，在钥匙串中配置 `notarytool` 凭据，再将凭据 profile 名设为 `JEV_FEISHU_NOTARY_PROFILE`。运行 `bash packaging/release_macos.sh`，脚本会签署应用和 DMG、向 Apple 提交 DMG 公证，并将附带公证票据的 DMG 和 SHA-256 校验文件写入 `dist/releases.noindex/`。版本取自 `src/jev_feishu/__init__.py`，需与 `pyproject.toml` 一致。
 
 ```bash
 PYTHONPATH=src uv run --no-sync python -m unittest discover -s tests -v
