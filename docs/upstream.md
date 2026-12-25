@@ -4,7 +4,7 @@
 - 固定标签：`v0.5.0`
 - 固定提交：`5814df87cf2a6f6b3210208d8afdb62ce6f5f386`
 - 核验日期：2026-09-24；独立临时克隆的 HEAD 与计划一致。
-- `LICENSE`：本项目以 MIT 发布，新增实现署名为 ai-freer；因下述文案沿用，保留上游 MIT 授权文本及 eatmoreduck 原版权声明。构建的 `.app` 也包含此文件。
+- `LICENSE`：本项目以 MITNC-1.0 发布，新增实现署名为 ai-freer；因下述文案沿用，保留 eatmoreduck 原版权声明。上游微信版仍按其原 MIT 授权发布。构建的 `.app` 也包含此文件。
 - `pyproject.toml`：仅选择上游的 ApplicationServices 和 Cocoa 依赖及最低版本，供后续 AX 与悬浮窗使用。
 - `judge_jev.py` / `judge.py`：`jev.py` 逐字沿用上游八项意图说明、十级风险文案与两条 Jev 问题提示；请求传输、响应校验和全局开关逻辑在本项目中重新实现。
 - `styles.py` / `generate.py`：参考三个展示位、每种两条的候选结构；在 `replies.py` 中为飞书重写九种工作回复模式、公共系统规则和本机 Ollama 调用。两条候选分别为“简短回应”和“推进一步”，不沿用上游的第二条夸张化要求。

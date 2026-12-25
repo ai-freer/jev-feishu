@@ -27,13 +27,16 @@ class ProjectBoundaryTests(unittest.TestCase):
                     source,
                 ))
 
-    def test_project_mit_license_retains_upstream_notice(self):
+    def test_project_mitnc_license_retains_upstream_notice(self):
         license_text = (ROOT / "LICENSE").read_text()
-        self.assertIn("MIT License", license_text)
+        self.assertIn("MIT + NO CLAUDE License (MITNC-1.0)", license_text)
+        self.assertIn("SPDX-License-Identifier: LicenseRef-MITNC-1.0", license_text)
         self.assertIn("Copyright (c) 2026 ai-freer", license_text)
         self.assertIn("Copyright (c) 2026 eatmoreduck", license_text)
+        self.assertNotIn("Copyright (c) 2026 The Shop", license_text)
         self.assertIn("Permission is hereby granted, free of charge", license_text)
-        self.assertIn("THE SOFTWARE IS PROVIDED", license_text)
+        self.assertIn("NO CLAUDE EXCLUSION", license_text)
+        self.assertIn("THE WORK IS PROVIDED", license_text)
 
     def test_package_import_is_inert(self):
         import importlib.util
